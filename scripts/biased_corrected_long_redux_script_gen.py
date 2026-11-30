@@ -521,7 +521,7 @@ class JointCsqLRTuner(AutoTuner):
 
     def prev_value(self):
         curr = self.values[0]
-        prev_val = {'c_sq': curr['c_sq'] / self.factor, 'bias_c_sq': curr['bias_c_sq'] * self.factor, 'lr': curr['lr'] / math.sqrt(self.factor)}
+        prev_val = {'c_sq': curr['c_sq'] / self.factor, 'bias_c_sq': curr['bias_c_sq'] / self.factor, 'lr': curr['lr'] / math.sqrt(self.factor)}
         return prev_val, True
 
 
