@@ -585,6 +585,18 @@ with open(file_prefix + "c_sq_lr.sh", "w") as f:
 if not final_acc:
     sys.exit()
 
+with open(file_prefix + "bias.sh", "w") as f:
+
+    print(preface, file=f)
+    print("# Corrected bias WD tuning:", file=f)
+    key = 'bias_c_sq'
+    initial_wd = default[key]
+    tuner = LRAutoTuner(key, initial_wd, 2 ** 0.5, default, f)
+    default, final_acc = tuner.run()
+
+if not final_acc:
+    sys.exit()
+
 with open(file_prefix + "training_budgets.sh", "w") as f:
 
     print(preface, file=f)

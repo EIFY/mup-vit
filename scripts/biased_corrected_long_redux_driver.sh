@@ -1,6 +1,6 @@
 #!/bin/bash
 
-scripts=("c_sq_lr.sh" "training_budgets.sh" "done")
+scripts=("c_sq_lr.sh" "bias.sh" "training_budgets.sh" "done")
 scripts=("${scripts[@]/#/biased_corrected_long_redux_}")
 
 len=${#scripts[@]}
