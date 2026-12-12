@@ -517,16 +517,17 @@ class Scion(torch.optim.Optimizer):
     @torch.no_grad()
     def step(self):
         for group, norm_backend, p in self.assigned_parameters():
+            g = p.grad
+            if g is None:
+                continue
             lr = group['lr']
             momentum = group['momentum']
             if group['corrected']:
                 lr_eff = lr * lr_factor(momentum, nesterov=group['nesterov'])
                 wd = lr_eff ** 2 / (2 * group['c_sq'])
+                g.sub_(p.data, alpha=torch.sum(g * p.data) / (torch.sum(p.data ** 2) + eps))
             else:
                 wd = lr * group['weight_decay']
-            g = p.grad
-            if g is None:
-                continue
             state = self.state[p]
 
             buf = state['momentum_buffer']
