@@ -525,7 +525,6 @@ class Scion(torch.optim.Optimizer):
             if group['corrected']:
                 lr_eff = lr * lr_factor(momentum, nesterov=group['nesterov'])
                 wd = lr_eff ** 2 / (2 * group['c_sq'])
-                g.sub_(p.data, alpha=torch.sum(g * p.data) / (torch.sum(p.data ** 2) + eps))
             else:
                 wd = lr * group['weight_decay']
             state = self.state[p]
@@ -538,6 +537,8 @@ class Scion(torch.optim.Optimizer):
                 g = buf
 
             update = norm_backend.lmo(g)
+            if group['corrected']:
+                update.sub_(p.data, alpha=torch.sum(update * p.data) / (torch.sum(p.data ** 2) + eps))
 
             state['norm'], state['singular'] = norm_backend.norm(p, state['singular'], repeat=1)
             if group['cautious']: # cautious WD
